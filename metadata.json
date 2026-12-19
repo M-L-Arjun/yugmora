@@ -1,0 +1,6 @@
+{
+  "name": "AXIOM",
+  "description": "Enterprise spatial intelligence platform combining live multimodal AI camera vision, multilingual Indian language voice guidance, QR and barcode asset intelligence, interactive 3D exploded views, and batch-level inventory tracking.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

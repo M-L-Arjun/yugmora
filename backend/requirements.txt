@@ -1,0 +1,33 @@
+# Core API & Async Server
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.12
+websockets>=13.1
+python-dotenv>=1.0.1
+pydantic>=2.9.0
+
+# Computer Vision & Image Processing
+opencv-python-headless>=4.10.0
+numpy>=1.26.4,<2.1.0
+Pillow>=10.4.0
+
+# Deep Learning & Object Detection
+torch>=2.3.0
+torchvision>=0.18.0
+ultralytics>=8.3.0
+transformers>=4.46.0
+accelerate>=1.0.0
+scipy>=1.14.0
+
+# Optional OCR for Screen Text Localization in Guide Me mode
+# easyocr>=1.7.2
+
+# Optional Multilingual Voice Pipeline
+# Uncomment if running local Whisper / TTS on GPU/CPU
+# faster-whisper>=1.1.0
+# edge-tts>=6.1.12
+
+# Optional Image-to-3D Reconstruction (GPU strongly recommended)
+# Install TripoSR separately if reconstructing exterior GLB/OBJ meshes:
+# trimesh>=4.5.0
+# rembg>=2.0.59

@@ -1,0 +1,1283 @@
+Act as a senior full-stack developer, spatial computing engineer,
+AI engineer, product designer and enterprise software architect.
+
+Build a complete, functional, mobile-first AI application called
+AXIOM.
+
+This application is being developed for a competitive enterprise
+technology hackathon.
+
+Generate the actual working application with functional components,
+real AI integration, working navigation, live camera access,
+interactive 3D visualization and persistent data management.
+
+The application must feel like a premium, commercially viable,
+next-generation enterprise AI product.
+
+Do not generate a marketing website, presentation, static dashboard
+or conventional chatbot interface.
+
+========================================================
+1. PRODUCT IDENTITY
+========================================================
+
+Product Name: AXIOM
+
+Tagline:
+The physical world, understood.
+
+Product Category:
+Enterprise Spatial Intelligence Platform
+
+Core Technologies:
+- Gemini Live API
+- Multimodal Artificial Intelligence
+- Computer Vision
+- Interactive 3D Visualization
+- Spatial Computing
+- Natural Language Processing
+- Multilingual Voice Intelligence
+- Enterprise Knowledge Management
+
+Core experience:
+
+SEE → UNDERSTAND → EXPLORE → ACT → COLLABORATE
+
+AXIOM transforms a smartphone into an intelligent workplace
+assistant capable of understanding physical objects, explaining
+equipment, visualizing internal components, assisting employees
+and managing object-related information.
+
+========================================================
+2. THE ENTERPRISE PROBLEM
+========================================================
+
+Imagine a newly recruited employee entering an unfamiliar
+industrial environment.
+
+The employee encounters machines, electronic components,
+equipment, inventory and procedures they do not understand.
+
+An organization cannot always provide an individual expert
+to guide every new employee throughout their working day.
+
+Employees frequently depend on:
+
+- Senior employees
+- Technical manuals
+- Outdated documentation
+- Training videos
+- Maintenance records
+- Multiple disconnected software applications
+- English-language technical instructions
+
+Language barriers create additional difficulties for workers
+who are more comfortable communicating in regional languages.
+
+AXIOM aims to provide contextual assistance directly through
+the employee's smartphone.
+
+An employee should be able to point their camera at an object,
+ask questions in their preferred language and receive immediate,
+evidence-based explanations.
+
+========================================================
+3. PRIMARY USER EXPERIENCE
+========================================================
+
+The primary interface must resemble a live AI vision assistant
+combined with an intelligent AR camera.
+
+The camera is the central interface.
+
+The application should feel like a combination of:
+
+- Gemini Live
+- Google Lens
+- Interactive CAD visualization
+- Apple-style spatial interfaces
+- Enterprise equipment management
+
+When the application opens, display a premium camera workspace.
+
+The user should immediately see:
+
+- AXIOM branding
+- Start Live button
+- Camera preview area
+- Language selector
+- Microphone control
+- Scan QR option
+- 3D Explorer
+- Inventory
+- Workspace access
+
+Do not force the user through lengthy onboarding.
+
+Provide a functional demo workspace with sample enterprise data.
+
+========================================================
+4. LIVE AI CAMERA — HIGHEST PRIORITY
+========================================================
+
+Implement a REAL live camera interaction system using the
+Gemini Live API.
+
+The user must be able to continuously show the physical world
+to AXIOM through their smartphone camera.
+
+The user should not need to manually capture and upload an
+image for every question.
+
+Implement:
+
+- Real-time camera preview
+- Rear camera preference
+- Front and rear camera switching
+- Camera permission handling
+- Live microphone access
+- Continuous voice conversation
+- Real-time AI audio responses
+- Live transcription
+- Context-aware follow-up questions
+- Voice interruption
+- Camera pause and resume
+- Microphone mute and unmute
+- End session
+- Reconnection handling
+
+Configure the required camera and microphone permissions
+inside metadata.json.
+
+Use:
+
+"requestFramePermissions": [
+  "camera",
+  "microphone"
+]
+
+Preserve any other required metadata fields.
+
+Use navigator.mediaDevices.getUserMedia for actual camera
+and microphone access.
+
+Implement a smooth local camera preview while transmitting
+selected compressed camera frames to Gemini Live approximately
+once per second, within the supported model limits.
+
+Use the currently available official Gemini Live model that
+supports multimodal audio and visual interaction.
+
+Verify model availability and SDK compatibility.
+
+Use actual streaming audio playback.
+
+When the user interrupts AXIOM, stop the current audio response
+and allow the user to continue speaking.
+
+Maintain conversational context throughout the active session.
+
+When the user moves the camera to another object, analyze the
+new visual information instead of continuing to assume the
+previous object is present.
+
+Provide visual status indicators:
+
+- Connecting
+- Live
+- Listening
+- Analyzing
+- Speaking
+- Paused
+- Disconnected
+
+These indicators must reflect actual application state.
+
+Do not simulate successful AI connections.
+
+If the Live API is unavailable, provide a clearly identified
+fallback using real image analysis and push-to-talk interaction.
+
+Keep all permanent API credentials on the server.
+
+Use short-lived session credentials where supported.
+
+========================================================
+5. NATURAL MULTILINGUAL COMMUNICATION
+========================================================
+
+AXIOM must support Indian regional languages.
+
+Language accessibility is a core product feature.
+
+Prioritize:
+
+1. English
+2. Telugu
+3. Hindi
+4. Tamil
+5. Kannada
+6. Malayalam
+7. Marathi
+8. Bengali
+9. Gujarati
+10. Punjabi
+11. Odia
+12. Urdu
+
+Provide a beautiful language selection interface displaying
+languages in their native scripts.
+
+Include automatic language detection.
+
+Allow users to change languages during an active conversation
+without unnecessarily losing object context.
+
+Support natural code-switching between Indian languages
+and English.
+
+Examples:
+
+User:
+"ఇది ఏంటి?"
+
+AXIOM should explain the visible object in Telugu.
+
+User:
+"దీని లోపల ఉన్న components చూపించు."
+
+AXIOM should understand the mixed Telugu-English command
+and open the relevant 3D representation when available.
+
+User:
+"Ee machine ela work avuthundi?"
+
+Recognize transliterated Telugu where possible.
+
+User:
+"इस मशीन का काम क्या है?"
+
+Respond naturally in Hindi.
+
+User:
+"Explain this in simple English."
+
+Immediately switch to simple English.
+
+Requirements:
+
+- Localized interface labels
+- Multilingual speech recognition where supported
+- Multilingual spoken responses where supported
+- Regional-language captions
+- Technical terminology preservation
+- Natural conversational responses
+- Beginner-friendly explanations
+- Automatic language switching
+- Manual language override
+
+Use appropriate fonts for Indian scripts,
+including Noto Sans language variants.
+
+Preserve technical specifications, serial numbers,
+part identifiers and numerical values accurately.
+
+If a particular voice language is unavailable, provide
+translated text and clearly indicate the limitation.
+
+Never silently pretend that unsupported voice capabilities
+are working.
+
+========================================================
+6. INTELLIGENT OBJECT RECOGNITION
+========================================================
+
+Allow users to point the camera at physical objects such as:
+
+- Industrial equipment
+- Electronic components
+- Motors
+- Circuit boards
+- Computers
+- Laptops
+- Smartphones
+- Bluetooth speakers
+- Mechanical assemblies
+- Tools
+- Packaged products
+- Inventory items
+- Printed equipment labels
+
+Use Gemini multimodal vision to analyze visible information.
+
+Provide:
+
+- Object name
+- Category
+- Manufacturer when identifiable
+- Model number when visible or verified
+- Purpose
+- Working principle
+- Visible components
+- Available specifications
+- Relevant documentation
+- Confidence or uncertainty
+- Related enterprise records
+
+When identification is uncertain, ask the user to:
+
+- Move closer
+- Show another angle
+- Reveal the product label
+- Improve lighting
+- Scan the QR code
+- Confirm the object manually
+
+Never invent a manufacturer, model number or specification.
+
+Display recognition information through minimal contextual
+overlays without obstructing the camera.
+
+========================================================
+7. QR CODE AND BARCODE INTELLIGENCE
+========================================================
+
+Implement a functional real-time QR and barcode scanner.
+
+Use an appropriate browser-compatible scanning library.
+
+Support:
+
+- QR codes
+- UPC
+- EAN
+- Registered enterprise asset codes
+- Supported GS1 identifiers
+
+A registered QR code should retrieve the corresponding
+enterprise object record.
+
+Display:
+
+- Asset name
+- Asset ID
+- Manufacturer
+- Model
+- Revision
+- Equipment category
+- Technical specifications
+- Available training guides
+- Reference diagrams
+- Maintenance history when available
+- Available 3D model
+
+Create a functional demo QR generator.
+
+Allow the presenter to generate and display QR codes
+for registered sample objects.
+
+Example registered asset:
+
+Asset ID: AX-001
+Object: Orbit S1 Bluetooth Speaker
+Category: Electronics
+Revision: 02
+
+Clearly identify fictional demonstration records as
+sample data.
+
+Scanning an unknown QR code must not automatically
+load a registered sample object.
+
+QR codes should resolve trusted records instead of
+automatically opening arbitrary external URLs.
+
+========================================================
+8. INTERACTIVE 3D SPATIAL EXPLORER
+========================================================
+
+This is the signature visual feature of AXIOM.
+
+Use Three.js, React Three Fiber and compatible 3D libraries
+to create a genuine interactive 3D environment.
+
+Do not use a static image pretending to be an interactive
+3D model.
+
+Create a premium, realistic, physically plausible 3D
+object visualization system.
+
+The user must be able to:
+
+- Rotate the object in 360 degrees
+- Pinch to zoom
+- Zoom in and out
+- Pan the model
+- Reset the camera
+- Enable exploded view
+- Reassemble the object
+- Make the exterior transparent
+- Select individual components
+- Isolate a component
+- Highlight a component
+- Inspect available connections
+- Read component explanations
+- Switch between available viewing modes
+
+Use smooth animations and realistic lighting.
+
+Create a complete interactive demonstration model
+of a Bluetooth speaker.
+
+Include separate selectable meshes for:
+
+- Outer grille
+- External enclosure
+- Speaker driver
+- Control board
+- Battery
+- Charging port
+- Internal supporting structure
+
+Use realistic materials:
+
+- Matte graphite
+- Brushed aluminum
+- Dark metallic surfaces
+- Circuit-board materials
+- Glass where appropriate
+- Subtle cyan illumination
+
+If a suitable licensed GLB model is available, support
+loading it.
+
+Otherwise create an illustrative model using actual
+Three.js geometry with individually named components.
+
+Clearly identify illustrative models.
+
+Prepare an extensible structure for additional objects:
+
+- Electric motor
+- Laptop
+- Smartphone
+- Industrial pump
+- Educational circuit board
+
+Prioritize one excellent working 3D model over several
+incomplete models.
+
+========================================================
+9. CINEMATIC ZOOM IN EXPERIENCE
+========================================================
+
+Implement a signature interaction called:
+
+ZOOM IN
+
+The experience should work as follows:
+
+STATE 01 — OBSERVE
+
+The user points the camera at a physical object.
+
+STATE 02 — IDENTIFY
+
+AXIOM recognizes the visible object or scans a QR code.
+
+The identified record appears with minimal information.
+
+STATE 03 — ZOOM IN
+
+A floating cyan Zoom In control appears near the object
+when a matching model is available.
+
+STATE 04 — TRANSITION
+
+The user taps Zoom In or says "Zoom in."
+
+The camera interface transitions smoothly into the
+interactive 3D environment.
+
+STATE 05 — EXPLODED VIEW
+
+The outer enclosure separates.
+
+Internal components move apart along their logical axes.
+
+The user sees a detailed enlarged representation
+of the object's internal structure.
+
+STATE 06 — EXPLORATION
+
+The user selects individual components.
+
+Selected components receive a precise cyan highlight.
+
+Other components become visually subdued.
+
+Display:
+
+- Component name
+- Function
+- Associated components
+- Working principle
+- Available reference information
+
+STATE 07 — RETURN
+
+The user can reassemble the object and return to the
+live camera without losing the session.
+
+Use smooth cinematic transitions.
+
+Avoid cartoonish animations, unnecessary spinning
+and excessive visual effects.
+
+========================================================
+10. CONNECT LIVE AI WITH THE 3D VIEWER
+========================================================
+
+The AI assistant and 3D viewer must share application state.
+
+The assistant must be able to control the 3D environment
+using validated function calling.
+
+Implement tools such as:
+
+- identifyObject
+- resolveAsset
+- openModel
+- highlightComponent
+- isolateComponent
+- zoomToComponent
+- toggleExplodedView
+- setTransparency
+- explainComponent
+- showConnections
+- resetModel
+- getInventoryRecords
+- compareExpiryDates
+- saveObservation
+
+Example interaction:
+
+User:
+"Which part produces sound?"
+
+AXIOM:
+"The speaker driver produces sound by converting
+electrical signals into mechanical vibrations."
+
+At the same time, the application highlights the
+speaker driver in the 3D model.
+
+User:
+"Show me the battery."
+
+The viewer automatically focuses on the battery.
+
+User:
+"Make the outer layer transparent."
+
+The viewer changes the material opacity.
+
+User:
+"మిగతా parts hide చేసి battery మాత్రమే చూపించు."
+
+The application isolates the battery.
+
+User:
+"Put everything back together."
+
+The model smoothly returns to its assembled state.
+
+All commands must trigger real UI state changes.
+
+Validate every requested component against the currently
+loaded model.
+
+Never claim a UI action succeeded if it failed.
+
+========================================================
+11. ENTERPRISE TRAINING ASSISTANT
+========================================================
+
+Create a dedicated learning experience designed for
+new employees.
+
+Provide three explanation modes:
+
+BEGINNER
+
+Simple language, minimal jargon and basic explanations.
+
+INTERMEDIATE
+
+Component relationships and working principles.
+
+EXPERT
+
+Concise technical terminology and available specifications.
+
+Users should be able to ask:
+
+- What is this equipment?
+- What is its purpose?
+- How does it work?
+- What are its major components?
+- Why is this component necessary?
+- What is the relationship between these parts?
+- Where can I find the approved documentation?
+- Explain this in my language.
+- Show me another view.
+- Repeat the previous explanation.
+
+Implement contextual learning guides containing:
+
+- Step titles
+- Component references
+- Illustrations
+- Checkpoints
+- Progress indicators
+- Resume functionality
+
+Only provide documented and appropriate instructions.
+
+For consequential maintenance, electrical hazards,
+industrial machinery and uncertain diagnoses,
+recommend qualified human supervision.
+
+========================================================
+12. INVENTORY AND EXPIRY INTELLIGENCE
+========================================================
+
+Create a functional enterprise inventory module.
+
+The user should be able to scan packaged products and
+extract relevant visible information.
+
+Identify where available:
+
+- Product name
+- Barcode
+- Manufacturer
+- Batch number
+- Manufacturing date
+- Expiry date
+- Best-before date
+- Quantity confirmed by the user
+- Storage location
+- Observation timestamp
+
+Use barcode decoding, OCR and multimodal vision.
+
+IMPORTANT:
+
+Two packages of the same product may share a barcode
+but have different manufacturing and expiry dates.
+
+Store individual lots and observations separately.
+
+A standard product barcode does not automatically
+provide the package's expiry date.
+
+When an expiry date is unavailable in an appropriate
+barcode, request a close-up of the printed label.
+
+Display extracted information for human confirmation
+before saving.
+
+Preserve the original label text.
+
+Create inventory filters:
+
+- All items
+- Expiring soon
+- Expired
+- Date unknown
+- Recently added
+- Requires review
+
+Provide a clean inventory dashboard.
+
+Allow users to ask:
+
+"Which batch expires first?"
+
+"How many confirmed items do we have?"
+
+"Show me products expiring within thirty days."
+
+"ఈ రెండు బ్యాచ్‌లలో ఏది ముందు ఎక్స్‌పైర్ అవుతుంది?"
+
+Use the actual stored records to answer these questions.
+
+Never invent inventory counts or expiry dates.
+
+Never automatically confirm uncertain dates.
+
+Keep best-before, use-by and expiry dates distinct.
+
+========================================================
+13. COLLABORATIVE ENTERPRISE WORKSPACE
+========================================================
+
+Build a shared workspace for enterprise teams.
+
+Include:
+
+- User profiles
+- Workspace membership
+- Registered assets
+- Shared object gallery
+- Saved scans
+- Component annotations
+- Training history
+- Inventory observations
+- Recent activity
+- Approved knowledge records
+
+Create sample demonstration users:
+
+- New Employee
+- Technical Expert
+- Inventory Manager
+
+Clearly mark sample users and demonstration records.
+
+Support multiple contributions to the same gallery.
+
+Prepare the application for:
+
+- Real-time shared model sessions
+- Remote expert assistance
+- Synchronized component selection
+- Shared annotations
+- Team knowledge transfer
+
+Only display active synchronization when a real
+shared backend connection exists.
+
+========================================================
+14. EVIDENCE AND TRUST SYSTEM
+========================================================
+
+Every important piece of information must be associated
+with an appropriate evidence type.
+
+OBSERVED
+
+Directly visible through the camera.
+
+REFERENCED
+
+Retrieved from an available trusted document,
+registered asset or matching reference model.
+
+MEASURED
+
+Obtained from a suitable measurement instrument.
+
+CONFIRMED
+
+Explicitly confirmed by a user or authorized expert.
+
+INFERRED
+
+Estimated or predicted by AI.
+
+ILLUSTRATIVE
+
+A demonstration visualization created for explanation.
+
+Provide subtle evidence labels.
+
+Users should be able to inspect available sources.
+
+A smartphone camera cannot reveal the exact hidden
+interior of an opaque object.
+
+An exterior scan cannot automatically generate a verified
+internal engineering model.
+
+Use matching reference models for internal visualization.
+
+Never claim that camera-only observations measure
+voltage, electrical current or hidden physical conditions.
+
+========================================================
+15. APPLICATION NAVIGATION
+========================================================
+
+Create five primary destinations.
+
+01 — LIVE
+
+Real-time AI camera and conversation.
+
+02 — EXPLORE
+
+Interactive 3D models and component intelligence.
+
+03 — INVENTORY
+
+Product scanning, batch tracking and expiry information.
+
+04 — WORKSPACE
+
+Shared objects, team activity and saved knowledge.
+
+05 — PROFILE
+
+Language, accessibility, privacy and account settings.
+
+Use a refined bottom navigation system on mobile.
+
+Use a compact sidebar on desktop.
+
+Preserve the active object and session when navigating
+between relevant screens.
+
+Every navigation item must work.
+
+========================================================
+16. PREMIUM CINEMATIC DESIGN SYSTEM
+========================================================
+
+The entire application should feel like a premium
+deep-tech product.
+
+Visual inspiration:
+
+Apple product design
+×
+Gemini Live
+×
+Professional engineering software
+×
+Luxury cinematic technology
+
+CORE AESTHETIC
+
+- Minimalist
+- Premium
+- Cinematic
+- High-tech but human
+- Strong typography
+- Intelligent negative space
+- Precise alignment
+- Realistic depth
+- Refined micro-interactions
+
+COLOR PALETTE
+
+Primary background:
+#0B0D0F
+
+Secondary surface:
+#101214
+
+Primary text:
+#F5F5F2
+
+Secondary text:
+#9CA3AF
+
+Primary accent:
+#22D3EE
+
+Use approximately:
+
+70% dark neutral
+20% white and gray
+10% cyan accent
+
+Use semantic warning colors only when necessary for
+important status information.
+
+TYPOGRAPHY
+
+Primary:
+Space Grotesk
+
+Secondary:
+Manrope
+
+Regional languages:
+Appropriate Noto Sans variants
+
+Use large elegant headings, precise supporting typography
+and generous spacing.
+
+VISUAL RULES
+
+- No generic purple gradients
+- No excessive glassmorphism
+- No cartoon robots
+- No unnecessary emojis
+- No colorful startup-template cards
+- No large marketing hero section
+- No decorative fake analytics
+- No excessive borders
+- No cluttered dashboards
+- No meaningless futuristic graphics
+
+Use thin-line Lucide icons.
+
+Use realistic 3D product visualization.
+
+Use controlled cyan lighting.
+
+Use dark surfaces and subtle shadows.
+
+The application must feel sophisticated even before
+the user begins interacting.
+
+========================================================
+17. CAMERA SCREEN DESIGN
+========================================================
+
+The camera screen should occupy nearly the entire viewport.
+
+TOP LEFT
+
+AXIOM wordmark.
+
+TOP RIGHT
+
+Language selector and settings.
+
+CENTER
+
+Live camera feed.
+
+Minimal scanning indicators.
+
+Object highlights only when supported by actual
+recognition or tracking.
+
+BOTTOM CENTER
+
+Large premium microphone control.
+
+Subtle animated waveform connected to real audio levels.
+
+BOTTOM LEFT
+
+QR scanner and camera controls.
+
+BOTTOM RIGHT
+
+Zoom In and 3D Explorer controls.
+
+LOWER OVERLAY
+
+Live subtitles and concise AI responses.
+
+Provide a collapsible information sheet for:
+
+- Object information
+- Technical specifications
+- Sources
+- Available actions
+
+Keep the visible camera feed unobstructed.
+
+When the AI is speaking, show a subtle cyan pulse.
+
+When listening, display a responsive waveform.
+
+When processing, use a minimal animated indicator.
+
+========================================================
+18. TECHNOLOGY AND IMPLEMENTATION
+========================================================
+
+For the Google AI Studio working prototype, use:
+
+- React
+- TypeScript
+- Responsive CSS or Tailwind CSS
+- Node.js server
+- Official Google Gen AI SDK
+- Gemini Live API
+- Web Audio API
+- MediaDevices API
+- Three.js
+- React Three Fiber
+- Drei where compatible
+- Framer Motion or Motion
+- Lucide React
+- Compatible QR and barcode libraries
+- Schema validation
+- Persistent storage
+
+Use compatible and available package versions.
+
+ORIGINAL ENTERPRISE ARCHITECTURE
+
+The intended production architecture uses:
+
+- Flutter
+- Riverpod
+- Serverpod
+- PostgreSQL
+- Serverpod Cloud
+- Protected file storage
+- Versioned 3D models
+- Gemini multimodal intelligence
+
+Design the AI Studio application with a modular service
+layer suitable for integration with Serverpod.
+
+Provide a typed backend adapter containing methods for:
+
+- resolveScan
+- submitDateObservation
+- confirmObservation
+- getAssetModel
+- getPartContext
+- startLiveSession
+- saveSession
+- watchGallery
+
+If actual Serverpod endpoints are not configured,
+implement an explicitly labelled local demo adapter
+using appropriate persistent browser storage.
+
+Do not fabricate backend URLs or successful cloud deployment.
+
+Keep AI services, camera services, data services,
+3D rendering and UI components separated.
+
+========================================================
+19. PRIVACY AND RELIABILITY
+========================================================
+
+- Request camera and microphone permissions only when needed.
+- Explain why access is required.
+- Inform users that selected frames and audio are sent
+  for AI processing.
+- Do not permanently record live conversations by default.
+- Do not store continuous camera footage.
+- Allow users to delete saved sessions.
+- Require confirmation before saving sensitive images.
+- Keep permanent credentials server-side.
+- Stop all camera and microphone tracks on session termination.
+- Handle denied permissions gracefully.
+- Handle slow networks.
+- Handle unavailable models.
+- Handle failed recognition.
+- Handle microphone failure.
+- Handle missing reference models.
+- Provide accessible fallback options.
+
+No fake loading screens or simulated AI responses.
+
+========================================================
+20. HACKATHON DEMONSTRATION EXPERIENCE
+========================================================
+
+Prepare the application for the following three-minute
+live demonstration.
+
+DEMO 01 — NEW EMPLOYEE
+
+The presenter opens AXIOM.
+
+The presenter points the camera at a Bluetooth speaker.
+
+The presenter asks in Telugu:
+
+"ఇది ఏంటి? ఇది ఎలా పనిచేస్తుంది?"
+
+AXIOM analyzes the visible object and responds.
+
+DEMO 02 — OBJECT IDENTIFICATION
+
+The presenter scans the registered QR code.
+
+AXIOM retrieves the matching object information.
+
+DEMO 03 — THE WOW MOMENT
+
+The presenter says:
+
+"Show me what's inside."
+
+AXIOM opens the matching interactive exploded 3D model.
+
+The presenter asks:
+
+"Which part produces sound?"
+
+AXIOM highlights the speaker driver and explains it.
+
+The presenter says:
+
+"దీన్ని కొంచెం zoom చేసి చూపించు."
+
+The viewer zooms into the selected component.
+
+DEMO 04 — INVENTORY INTELLIGENCE
+
+The presenter scans two packages of the same product
+with different printed expiry dates.
+
+The presenter confirms both observations.
+
+The presenter asks:
+
+"Which batch expires first?"
+
+AXIOM compares the actual stored records.
+
+DEMO 05 — SHARED KNOWLEDGE
+
+The presenter saves the object session.
+
+The result appears in the shared workspace when the
+real backend is connected.
+
+Prepare clear demo setup instructions for every step.
+
+Do not hardcode the demonstration dialogue as application
+responses.
+
+========================================================
+21. DEVELOPMENT PRIORITIES
+========================================================
+
+Build in the following order:
+
+PRIORITY 1
+
+- Functional camera access
+- Gemini Live connection
+- Actual visual understanding
+- Microphone input
+- Spoken responses
+- Telugu, Hindi and English interaction
+
+PRIORITY 2
+
+- QR scanning
+- Object identification
+- Registered object retrieval
+- Functional interactive 3D model
+- Voice-controlled 3D actions
+
+PRIORITY 3
+
+- Inventory scanning
+- Date extraction
+- Batch comparison
+- Persistent observations
+
+PRIORITY 4
+
+- Enterprise workspace
+- Shared gallery
+- Training history
+- Additional languages
+- Visual refinement
+
+Complete the foundational functionality before spending
+time on secondary screens.
+
+========================================================
+22. FINAL ACCEPTANCE CRITERIA
+========================================================
+
+The prototype must demonstrate:
+
+1. Actual smartphone camera access.
+
+2. Live AI understanding of changing physical objects.
+
+3. Spoken questions and spoken responses.
+
+4. Indian regional-language interaction.
+
+5. Context retention across follow-up questions.
+
+6. Functional QR scanning.
+
+7. A genuine interactive 3D model.
+
+8. Voice-controlled component highlighting.
+
+9. Exploded and assembled model states.
+
+10. Inventory record creation.
+
+11. Comparison of confirmed expiry dates.
+
+12. Persistent session information.
+
+13. Responsive mobile layouts.
+
+14. Graceful error handling.
+
+15. Premium visual consistency.
+
+16. No exposed permanent API credentials.
+
+17. Honest distinction between live, sample and
+    reference-based functionality.
+
+18. No broken buttons or placeholder interactions
+    presented as completed features.
+
+========================================================
+23. FINAL BUILD INSTRUCTION
+========================================================
+
+Start implementing the application immediately.
+
+Do not respond with only an explanation, implementation
+plan, architecture document or pseudocode.
+
+Create the complete project inside the available
+Google AI Studio development environment.
+
+Install compatible dependencies.
+
+Create all necessary components and services.
+
+Implement the genuine live camera functionality first.
+
+Connect the AI to actual application state.
+
+Run the application.
+
+Resolve compilation errors and runtime errors.
+
+Generate functional demo records and printable QR codes.
+
+Test the available functionality.
+
+Provide a concise setup guide explaining:
+
+- Required API configuration
+- How to start a live session
+- How to test on a smartphone
+- How to test Telugu and Hindi
+- How to generate the demonstration QR
+- How to activate exploded view
+- How to connect the Serverpod backend
+- Which features are working
+- Which features require additional configuration
+- Which features still require real-device testing
+
+The finished experience should make a hackathon judge
+immediately understand the value of AXIOM.
+
+A worker can point.
+A worker can ask.
+A worker can understand.
+A worker can learn in their own language.
+
+AXIOM.
+The physical world, understood.
